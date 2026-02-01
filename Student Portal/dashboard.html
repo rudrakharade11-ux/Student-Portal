@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | EduPortal</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="graduation-cap"></i>
+                    <span>EduPortal</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul id="navLinks">
+                    <!-- Dynamic links based on role will be injected here -->
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar" id="userInitial">U</div>
+                    <div class="user-info">
+                        <p class="user-name" id="userNameDisplay">User Name</p>
+                        <p class="user-role" id="userRoleDisplay">Student</p>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="welcome-section">
+                    <h2 id="greeting">Welcome back!</h2>
+                    <p id="currentDate"></p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon"><i data-lucide="bell"></i></button>
+                    <button class="btn-icon" id="themeToggle"><i data-lucide="moon"></i></button>
+                </div>
+            </header>
+
+            <div class="dashboard-grid" id="dashboardContent">
+                <!-- Dynamic cards and modules will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/db.js"></script>
+    <script src="scripts/dashboard.js"></script>
+</body>
+
+</html>

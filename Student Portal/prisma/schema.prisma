@@ -1,0 +1,100 @@
+// Updated Prisma schema for SQLite compatibility (Enums replaced with Strings)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// Enums were here, replaced with String fields in models below
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      String   @default("STUDENT") // Role: STUDENT, FACULTY, ADMIN
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  profile   Profile?
+  
+  // Relations
+  studentAttendances  Attendance[]    @relation("StudentAttendance")
+  studentMarks        Mark[]          @relation("StudentMark")
+  studentLeaves       LeaveRequest[]  @relation("StudentLeave")
+  facultyCourses      Course[]        @relation("FacultyCourse")
+  noticesCreated      Notice[]        @relation("NoticeCreator")
+}
+
+model Profile {
+  id     String @id @default(cuid())
+  name   String
+  bio    String?
+  avatar String?
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String
+  facultyId   String?
+  faculty     User?     @relation("FacultyCourse", fields: [facultyId], references: [id])
+  attendances Attendance[]
+  marks       Mark[]
+  assignments Assignment[]
+}
+
+model Attendance {
+  id        String @id @default(cuid())
+  date      DateTime
+  status    String @default("PRESENT") // Status: PRESENT, ABSENT, LATE
+  studentId String
+  student   User   @relation("StudentAttendance", fields: [studentId], references: [id])
+  courseId  String
+  course    Course @relation(fields: [courseId], references: [id])
+}
+
+model Mark {
+  id        String   @id @default(cuid())
+  title     String
+  score     Float
+  maxScore  Float
+  studentId String
+  student   User     @relation("StudentMark", fields: [studentId], references: [id])
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id])
+}
+
+model Assignment {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  dueDate     DateTime
+  fileUrl     String?
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id])
+}
+
+model Notice {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  date      DateTime @default(now())
+  category  String
+  userId    String
+  user      User     @relation("NoticeCreator", fields: [userId], references: [id])
+}
+
+model LeaveRequest {
+  id        String   @id @default(cuid())
+  reason    String
+  startDate DateTime
+  endDate   DateTime
+  status    String   @default("PENDING") // Status: PENDING, APPROVED, REJECTED
+  studentId String
+  student   User     @relation("StudentLeave", fields: [studentId], references: [id])
+}
